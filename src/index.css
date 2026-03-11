@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Canvas White */
+    --background: 0 0% 99.2%;
+    --foreground: 0 0% 6.7%;
+
+    /* Card = same as background, no lift */
+    --card: 0 0% 99.2%;
+    --card-foreground: 0 0% 6.7%;
+
+    --popover: 0 0% 99.2%;
+    --popover-foreground: 0 0% 6.7%;
+
+    /* Signal Red */
+    --primary: 0 100% 42.4%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Stone Grey area */
+    --secondary: 220 9% 94%;
+    --secondary-foreground: 0 0% 6.7%;
+
+    --muted: 220 9% 94%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 220 9% 94%;
+    --accent-foreground: 0 0% 6.7%;
+
+    --destructive: 0 100% 42.4%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 9% 82%;
+    --input: 220 9% 82%;
+    --ring: 0 100% 42.4%;
+
+    --radius: 0px;
+
+    /* Custom tokens */
+    --signal-red: 0 100% 42.4%;
+    --stone-grey: 220 9% 46%;
+    --canvas-white: 0 0% 99.2%;
+    --foundry-black: 0 0% 6.7%;
+    --flash-yellow: 49 100% 88%;
+
+    --font-headline: 'Merriweather', Georgia, serif;
+    --font-body: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline);
+  }
+}
+
+/* Breaking news ticker animation */
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-animate {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+/* Flash animation for new content */
+@keyframes content-flash {
+  0% { background-color: hsl(var(--flash-yellow)); }
+  100% { background-color: transparent; }
+}
+
+.flash-new {
+  animation: content-flash 1s ease-out;
+}
